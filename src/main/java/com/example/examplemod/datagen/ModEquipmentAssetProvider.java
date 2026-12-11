@@ -9,13 +9,14 @@ import net.minecraft.data.PackOutput;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.equipment.EquipmentAsset;
+import org.jspecify.annotations.NonNull;
 
 import java.util.HashMap;
 import java.util.Map;
 import java.util.concurrent.CompletableFuture;
 import java.util.function.BiConsumer;
 
-public class ModEquipmentAssetProvider {
+public class ModEquipmentAssetProvider implements DataProvider {
     private final PackOutput.PathProvider pathProvider;
 
     public ModEquipmentAssetProvider(PackOutput output) {
@@ -28,7 +29,7 @@ public class ModEquipmentAssetProvider {
                 .build());
     }
     @Override
-    public CompletableFuture<?> run(CachedOutput cachedOutput) {
+    public @NonNull CompletableFuture<?> run(@NonNull CachedOutput cachedOutput) {
         Map<ResourceKey<EquipmentAsset>, EquipmentClientInfo> map = new HashMap<>();
         bootstrap((equipmentAssetResourceKey, equipmentClientInfo) -> {
             if(map.putIfAbsent(equipmentAssetResourceKey, equipmentClientInfo) != null) {
@@ -39,7 +40,7 @@ public class ModEquipmentAssetProvider {
     }
 
     @Override
-    public String getName() {
+    public @NonNull String getName() {
         return "AcademyMod Equipment Definitions";
     }
 

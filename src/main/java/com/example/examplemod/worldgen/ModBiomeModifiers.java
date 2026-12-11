@@ -14,8 +14,8 @@ import net.neoforged.neoforge.registries.NeoForgeRegistries;
 
 public class ModBiomeModifiers {
     public static final ResourceKey<BiomeModifier> ADD_AURIC_ORE = registerKey("add_auric_ore");
-    public static final ResourceKey<BiomeModifier> ADD_NETHER_AURIC_ORE = registerKey("add_auric_ore");
-    public static final ResourceKey<BiomeModifier> ADD_END_AURIC_ORE = registerKey("add_auric_ore");
+    public static final ResourceKey<BiomeModifier> ADD_NETHER_AURIC_ORE = registerKey("add_nether_auric_ore");
+    public static final ResourceKey<BiomeModifier> ADD_END_AURIC_ORE = registerKey("add_end_auric_ore");
 
     public static void bootstrap(BootstrapContext<BiomeModifier> context){
         var placedFeatures = context.lookup(Registries.PLACED_FEATURE);

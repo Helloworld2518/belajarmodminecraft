@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "A": "learningmod:auric_shard",
+    "S": "minecraft:stick"
+  },
+  "pattern": [
+    "AA",
+    "S ",
+    "S "
+  ],
+  "result": {
+    "count": 1,
+    "id": "learningmod:auric_hoe"
+  }
+}

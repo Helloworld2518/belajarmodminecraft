@@ -10,6 +10,7 @@ import net.minecraft.world.item.equipment.EquipmentAsset;
 import com.google.common.collect.Maps;
 import com.example.examplemod.AcademyMod;
 import com.example.examplemod.tag.ModTags;
+import java.util.*;
 
 public class ModArmorMaterials {
     public static final ResourceKey<? extends Registry<EquipmentAsset>> ROOT_ID =

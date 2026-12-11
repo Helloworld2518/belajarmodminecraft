@@ -1,4 +1,4 @@
-package net.kaupenjoe.academymod.block;
+package com.example.examplemod.block;
 
 import com.example.examplemod.AcademyMod;
 import com.example.examplemod.item.ModItems;

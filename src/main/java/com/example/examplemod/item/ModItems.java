@@ -1,6 +1,6 @@
 package com.example.examplemod.item;
 
-import com.example.examplemod.LearningMod;
+import com.example.examplemod.AcademyMod;
 import net.minecraft.world.item.AxeItem;
 import net.minecraft.world.item.HoeItem;
 import net.minecraft.world.item.Item;

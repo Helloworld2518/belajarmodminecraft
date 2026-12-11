@@ -1,6 +1,6 @@
 package com.example.examplemod.tag;
 
-import com.example.examplemod.LearningMod;
+import com.example.examplemod.AcademyMod;
 import net.minecraft.resources.Identifier;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.ItemTags;

@@ -3,9 +3,11 @@ package com.example.examplemod;
 import com.mojang.logging.LogUtils;
 import com.example.examplemod.block.*;
 import com.example.examplemod.data.ModDataAttachments;
-import com.example.examplemod.item.CreativeModeTabs;
+import com.example.examplemod.datagen.DataGenerators;
+import com.example.examplemod.item.ModCreativeModeTabs;
 import com.example.examplemod.item.ModItems;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.level.block.Blocks;
 import net.neoforged.bus.api.IEventBus;
@@ -19,22 +21,22 @@ import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
 import net.neoforged.neoforge.event.server.ServerStartingEvent;
 import org.slf4j.Logger;
 
+@Mod(AcademyMod.MODID)
 public class AcademyMod {
     // The value here should match an entry in the META-INF/neoforge.mods.toml file
-    @Mod(AcademyMod.MODID)
-    public class AcademyMod {
+
         // Define mod id in a common place for everything to reference
-        public static final String MODID = "academymod";
+        public static final String MODID = "learningmod";
         // Directly reference a slf4j logger
         public static final Logger LOGGER = LogUtils.getLogger();
-
         // The constructor for the mod class is the first code that is run when your mod is loaded.
         // FML will recognize some parameter types like IEventBus or ModContainer and pass them in automatically.
         public AcademyMod(IEventBus modEventBus, ModContainer modContainer) {
             // Register the commonSetup method for modloading
             modEventBus.addListener(this::commonSetup);
+            modEventBus.addListener(DataGenerators::gatherClientData);
 
-            CreativeModeTabs.register(modEventBus);
+            ModCreativeModeTabs.register(modEventBus);
 
             ModItems.register(modEventBus);
             ModBlocks.register(modEventBus);
@@ -86,5 +88,5 @@ public class AcademyMod {
             // Do something when the server starts
             LOGGER.info("HELLO from server starting");
         }
-    }
+
 }

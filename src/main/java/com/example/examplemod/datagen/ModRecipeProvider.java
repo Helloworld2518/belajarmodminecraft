@@ -1,7 +1,7 @@
 package com.example.examplemod.datagen;
 
 import com.example.examplemod.AcademyMod;
-import com.example.examplemod.block.ModBlocs;
+import com.example.examplemod.block.ModBlocks;
 import com.example.examplemod.item.ModItems;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
@@ -15,6 +15,7 @@ import net.minecraft.world.item.crafting.CookingBookCategory;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.level.ItemLike;
+import org.jspecify.annotations.NonNull;
 
 import java.util.List;
 import java.util.concurrent.CompletableFuture;
@@ -55,8 +56,8 @@ public class ModRecipeProvider extends RecipeProvider {
 
         List<ItemLike> AURIC_SMELTABLES = List.of(ModItems.RAW_AURIC, ModBlocks.AURIC_ORE, ModBlocks.AURIC_DEEPSLATE_ORE);
 
-        oreSmelting(AURIC_SMELTABLES, RecipeCategory.MISC, CookingBookCategory.MISC, ModItems.AURIC_SHARD.get(), 0.25f, 200, "auric");
-        oreBlasting(AURIC_SMELTABLES, RecipeCategory.MISC, CookingBookCategory.MISC, ModItems.AURIC_SHARD.get(), 0.25f, 100, "auric");
+        oreSmelting(AURIC_SMELTABLES, RecipeCategory.MISC, ModItems.AURIC_SHARD.get(), 0.25f, 200, "auric");
+        oreBlasting(AURIC_SMELTABLES, RecipeCategory.MISC,  ModItems.AURIC_SHARD.get(), 0.25f, 100, "auric");
 
 
         shaped(RecipeCategory.MISC, ModItems.AURIC_SWORD.get())
@@ -128,14 +129,14 @@ public class ModRecipeProvider extends RecipeProvider {
 
     }
 
-    @Override
-    protected <T extends AbstractCookingRecipe> void oreCooking(AbstractCookingRecipe.Factory<T> recipeFactory,
-                                                                List<ItemLike> ingredients, RecipeCategory category, CookingBookCategory cookingBookCategory,
-                                                                ItemLike result, float experience, int cookingTime, String group, String suffix) {
-        for(ItemLike itemlike : ingredients) {
-            SimpleCookingRecipeBuilder.generic(Ingredient.of(itemlike), category, cookingBookCategory, result, experience, cookingTime, recipeFactory)
-                    .group(group).unlockedBy(getHasName(itemlike), has(itemlike))
-                    .save(this.output, AcademyMod.MODID + ":" + getItemName(result) + suffix + "_" + getItemName(itemlike));
-        }
-    }
+
+//    protected <T extends AbstractCookingRecipe> void oreCooking(AbstractCookingRecipe.Factory<T> recipeFactory,
+//                                                                @NonNull List<ItemLike> ingredients, RecipeCategory category, CookingBookCategory cookingBookCategory,
+//                                                                ItemLike result, float experience, int cookingTime, String group, String suffix) {
+//        for(ItemLike itemlike : ingredients) {
+//            SimpleCookingRecipeBuilder.generic(Ingredient.of(itemlike), category, cookingBookCategory, result, experience, cookingTime, recipeFactory)
+//                    .group(group).unlockedBy(getHasName(itemlike), has(itemlike))
+//                    .save(this.output, AcademyMod.MODID + ":" + getItemName(result) + suffix + "_" + getItemName(itemlike));
+//        }
+//    }
 }

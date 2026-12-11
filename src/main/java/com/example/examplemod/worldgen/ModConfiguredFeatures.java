@@ -1,5 +1,6 @@
 package com.example.examplemod.worldgen;
 
+import java.util.*;
 import com.example.examplemod.AcademyMod;
 import com.example.examplemod.block.*;
 import net.minecraft.core.registries.Registries;

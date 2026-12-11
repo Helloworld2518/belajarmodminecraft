@@ -1,0 +1,14 @@
+{
+  "layers": {
+    "humanoid": [
+      {
+        "texture": "learningmod:auric"
+      }
+    ],
+    "humanoid_leggings": [
+      {
+        "texture": "learningmod:auric"
+      }
+    ]
+  }
+}
